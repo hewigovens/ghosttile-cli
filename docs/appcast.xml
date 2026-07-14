@@ -5,7 +5,20 @@
         <link>https://raw.githubusercontent.com/hewigovens/ghosttile-cli/main/docs/appcast.xml</link>
         <description>GhostTile updates</description>
         <language>en</language>
-                                                                        <item>
+                                                                                <item>
+            <title>Version 2.0.10</title>
+            <sparkle:version>27</sparkle:version>
+            <sparkle:shortVersionString>2.0.10</sparkle:shortVersionString>
+            <pubDate>Mon, 30 Nov 2026 02:56:33 +0000</pubDate>
+            <description><![CDATA[
+                <p>Updated the built-in updater to Sparkle 2.10.1, which includes security fixes for installing app updates.</p>
+            ]]></description>
+            <enclosure url="https://github.com/hewigovens/ghosttile-cli/releases/download/v2.0.10/GhostTile-2.0.10.zip"
+                       sparkle:edSignature="/eW3k6G4Zh3q7BUetiM2Ld7330bI+GgKsxFxMnqKnUkSBJAm4qW1677WzD1EyRamqQiIcadc6jDz7OgOgUP/Ag=="
+                       length="4126746"
+                       type="application/octet-stream"/>
+        </item>
+<item>
             <title>Version 2.0.9</title>
             <sparkle:version>26</sparkle:version>
             <sparkle:shortVersionString>2.0.9</sparkle:shortVersionString>

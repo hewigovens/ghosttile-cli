@@ -11,7 +11,7 @@ let package = Package(
             revision: "fe8edb78aaa41206e1a98b9bfbd0b0f26ed625c9"
         ),
         .package(url: "https://github.com/sindresorhus/KeyboardShortcuts", exact: "2.4.0"),
-        .package(url: "https://github.com/sparkle-project/Sparkle", exact: "2.9.0"),
+        .package(url: "https://github.com/sparkle-project/Sparkle", exact: "2.10.1"),
     ],
     targets: [
         .target(name: "GhostTileCore"),

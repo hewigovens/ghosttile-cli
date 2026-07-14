@@ -1,6 +1,6 @@
 public enum BuildInfo {
-    public static let version = "2.0.9"
-    public static let build = "26"
+    public static let version = "2.0.10"
+    public static let build = "27"
 
     public static let displayVersion = "\(version) (\(build))"
 
