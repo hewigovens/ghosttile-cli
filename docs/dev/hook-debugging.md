@@ -20,9 +20,9 @@ These hooks remain in the release helper because they are useful and correspond 
 
 - `-[NSApplication setActivationPolicy:]`
 - `-[NSApplication activateIgnoringOtherApps:]`
-- `TransformProcessType`
+- `TransformProcessType` on macOS versions before 27
 
-GhostTile uses the saved original `TransformProcessType` only for its own explicit show and hide transitions.
+On macOS 27 and later, GhostTile calls `TransformProcessType` directly for explicit show and hide transitions. Managed apps can also call this legacy API to change their own Dock visibility.
 
 ## Probes That Were Tested
 
