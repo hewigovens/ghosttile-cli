@@ -15,14 +15,14 @@ concurrency:
 
 jobs:
   build-and-test:
-    runs-on: macos-26
+    runs-on: xcode-27
 
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
 
       - name: Install tools
-        run: brew install just xcodegen swiftlint swiftformat
+        run: brew install just xcbeautify swiftlint swiftformat
 
       - name: Lint
         run: just lint

@@ -1,8 +1,6 @@
 # Swift / SPM
 .build/
 .swiftpm/
-*.xcodeproj/
-GhostTile.xcodeproj/
 xcuserdata/
 DerivedData/
 
