@@ -150,6 +150,10 @@ static void _ghosthide_install_core_hooks(void) {
                                        (IMP)_ghosthide_activateIgnoringOtherApps,
                                        &_original_activateIgnoringOtherApps,
                                        @"activateIgnoringOtherApps");
+    // macOS 27 protects the import table used by the legacy Carbon hook.
+    if (@available(macOS 27.0, *)) {
+        return;
+    }
     _ghosthide_hookTransformProcessType();
 }
 

@@ -65,7 +65,7 @@
 - Abandon only empty jj changes with no description, and never abandon user work or non-empty changes without explicit confirmation.
 
 ## Release Pipeline
-1. Bump the app version + build with `just set-version` (auto-bumps patch + build by default; pass explicit values like `just set-version 2.1.0 23` for major/minor). The `VERSION` file at repo root is the single source — the recipe also mirrors it into `project.yml`, `Resources/Info.plist`, and `BuildInfo.swift`.
+1. Bump the app version + build with `just set-version` (auto-bumps patch + build by default; pass explicit values like `just set-version 2.1.0 23` for major/minor). The `VERSION` file at repo root is the single source — the recipe also mirrors it into `Resources/Info.plist` and `BuildInfo.swift`.
 2. Write release notes to `releases/<version>.html` as an HTML body fragment with no wrapper tags.
 3. Run `just build` to verify the release still builds.
 4. Run `just release-dry-run` if you want a local package check without signing or notarization.

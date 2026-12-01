@@ -14,7 +14,6 @@ build: build-cli
     mkdir -p Sources/GhostTileApp/app.icon/Assets
     cp docs/imgs/icon.svg Sources/GhostTileApp/app.icon/Assets/ghost.svg
     echo "Building {{app}} via Xcode..."
-    xcodegen generate --spec project.yml --project .
     xcodebuild -project GhostTile.xcodeproj -scheme GhostTileApp -configuration Release build 2>&1 | xcbeautify
     app_path="$(xcodebuild -project GhostTile.xcodeproj -scheme GhostTileApp -configuration Release -showBuildSettings 2>/dev/null | grep ' BUILT_PRODUCTS_DIR' | awk '{print $3}')/GhostTile.app"
     rm -rf "{{app}}"
@@ -85,7 +84,6 @@ run: kill build-cli
     set -euo pipefail
     mkdir -p Sources/GhostTileApp/app.icon/Assets
     cp docs/imgs/icon.svg Sources/GhostTileApp/app.icon/Assets/ghost.svg
-    xcodegen generate --spec project.yml --project .
     xcodebuild -project GhostTile.xcodeproj -scheme GhostTileApp -configuration Debug build 2>&1 | xcbeautify
     app_path="$(xcodebuild -project GhostTile.xcodeproj -scheme GhostTileApp -configuration Debug -showBuildSettings 2>/dev/null | grep ' BUILT_PRODUCTS_DIR' | awk '{print $3}')/GhostTile.app"
     rm -rf "{{app}}"
@@ -110,7 +108,6 @@ test-ui test_id='': build-cli
     set -euo pipefail
     mkdir -p Sources/GhostTileApp/app.icon/Assets
     cp docs/imgs/icon.svg Sources/GhostTileApp/app.icon/Assets/ghost.svg
-    xcodegen generate --spec project.yml --project .
     args=(
         -project GhostTile.xcodeproj
         -scheme GhostTileUITests
@@ -141,7 +138,7 @@ version := `grep '^VERSION=' VERSION | cut -d= -f2`
 build_number := `grep '^BUILD=' VERSION | cut -d= -f2`
 signing_identity := "Developer ID Application: Tao Xu (V28VJH6B6S)"
 
-# Bump the app version + build, mirror to project.yml/Info.plist/BuildInfo.swift. No args = auto patch + build. Usage: just set-version | just set-version 2.1.0 23
+# Bump the app version + build, mirror to Info.plist and BuildInfo.swift. No args = auto patch + build. Usage: just set-version | just set-version 2.1.0 23
 set-version new_version='' new_build='':
     #!/usr/bin/env bash
     set -euo pipefail
@@ -167,8 +164,6 @@ set-version new_version='' new_build='':
         exit 1
     fi
     printf 'VERSION=%s\nBUILD=%s\n' "$next_version" "$next_build" > VERSION
-    sed -i '' -E "s/CFBundleShortVersionString: .*/CFBundleShortVersionString: $next_version/" project.yml
-    sed -i '' -E "s/CFBundleVersion: \".*\"/CFBundleVersion: \"$next_build\"/" project.yml
     /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString $next_version" Resources/Info.plist
     /usr/libexec/PlistBuddy -c "Set :CFBundleVersion $next_build" Resources/Info.plist
     sed -i '' -E "s/let version = \"[^\"]*\"/let version = \"$next_version\"/" Sources/GhostTileCore/BuildInfo.swift

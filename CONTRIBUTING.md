@@ -3,7 +3,7 @@
 ## Requirements
 
 - macOS 15 or newer
-- Xcode or Command Line Tools with SwiftPM support
+- Xcode 27.2 or later to build the app from `GhostTile.xcodeproj`
 - `just` for shortcut commands
 
 ## Development loop
