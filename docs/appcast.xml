@@ -5,7 +5,21 @@
         <link>https://raw.githubusercontent.com/hewigovens/ghosttile-cli/main/docs/appcast.xml</link>
         <description>GhostTile updates</description>
         <language>en</language>
-                                                                                <item>
+                                                                                        <item>
+            <title>Version 2.0.11</title>
+            <sparkle:version>28</sparkle:version>
+            <sparkle:shortVersionString>2.0.11</sparkle:shortVersionString>
+            <pubDate>Tue, 01 Dec 2026 23:56:14 +0000</pubDate>
+            <description><![CDATA[
+                <p>Fixed a crash that prevented managed apps from launching on macOS 27. GhostTile can still hide an app from the Dock and show it again. On macOS 27 and later, an app that calls Carbon’s <code>TransformProcessType</code> directly can change its own Dock visibility.</p>
+                <p>After updating, open GhostTile once to refresh your installed CLI and its helper. If needed, use Reinstall CLI in Settings. Each previously managed app has its own copy of the helper. Quit the app, run <code>ghosttile prepare --force "/path/to/App.app"</code> with its actual path, then relaunch it.</p>
+            ]]></description>
+            <enclosure url="https://github.com/hewigovens/ghosttile-cli/releases/download/v2.0.11/GhostTile-2.0.11.zip"
+                       sparkle:edSignature="AY8JNkJT00GjcNt9pIAZh/WRicaglDezyE43eNK+d+qPFcVmk9elLntjDHBUBYcMHplAF9f2ULUn0cGurPb0AA=="
+                       length="4127248"
+                       type="application/octet-stream"/>
+        </item>
+<item>
             <title>Version 2.0.10</title>
             <sparkle:version>27</sparkle:version>
             <sparkle:shortVersionString>2.0.10</sparkle:shortVersionString>
