@@ -1,0 +1,2 @@
+<p>Fixed a crash that prevented managed apps from launching on macOS 27. GhostTile can still hide an app from the Dock and show it again. On macOS 27 and later, an app that calls Carbon’s <code>TransformProcessType</code> directly can change its own Dock visibility.</p>
+<p>After updating, open GhostTile once to refresh your installed CLI and its helper. If needed, use Reinstall CLI in Settings. Each previously managed app has its own copy of the helper. Quit the app, run <code>ghosttile prepare --force "/path/to/App.app"</code> with its actual path, then relaunch it.</p>
