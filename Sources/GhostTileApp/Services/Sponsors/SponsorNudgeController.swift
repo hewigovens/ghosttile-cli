@@ -19,8 +19,8 @@ final class SponsorNudgeController: ObservableObject {
     private let firstPromptUsageThreshold = 6
     private let repeatPromptUsageInterval = 15
     private let remindCooldown: TimeInterval = 60 * 60 * 24 * 14
-    // swiftlint:disable:next force_unwrapping
     private let sponsorsURL = URL(string: "https://github.com/sponsors/hewigovens")!
+    static let repositoryURL = URL(string: "https://github.com/hewigovens/ghosttile-cli")!
 
     private init() {}
 
@@ -76,8 +76,16 @@ final class SponsorNudgeController: ObservableObject {
     }
 
     func openSponsorsPage() {
+        complete(opening: sponsorsURL)
+    }
+
+    func openRepository() {
+        complete(opening: Self.repositoryURL)
+    }
+
+    private func complete(opening url: URL) {
         defaults.set(true, forKey: Keys.completed)
         isPresented = false
-        NSWorkspace.shared.open(sponsorsURL)
+        NSWorkspace.shared.open(url)
     }
 }

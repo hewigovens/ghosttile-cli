@@ -47,20 +47,8 @@ struct MainWindowView: View {
         } message: {
             Text(appViewModel.errorMessage)
         }
-        .alert("Support GhostTile", isPresented: $sponsorNudge.isPresented) {
-            Button("Sponsor on GitHub") {
-                sponsorNudge.openSponsorsPage()
-            }
-            Button("Not Now", role: .cancel) {
-                sponsorNudge.remindLater()
-            }
-            Button("Don't Ask Again", role: .destructive) {
-                sponsorNudge.stopPrompting()
-            }
-        } message: {
-            Text(
-                "If GhostTile is useful in your daily workflow, sponsoring helps fund ongoing macOS compatibility work."
-            )
+        .sheet(isPresented: $sponsorNudge.isPresented) {
+            SupportPromptView(controller: sponsorNudge)
         }
         .sheet(isPresented: Binding(
             get: { appViewModel.sudoCommand != nil },

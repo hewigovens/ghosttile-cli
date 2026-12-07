@@ -72,7 +72,6 @@ struct AboutView: View {
     }
 
     private func openGitHub() {
-        guard let url = URL(string: "https://github.com/hewigovens/ghosttile-cli") else { return }
-        NSWorkspace.shared.open(url)
+        NSWorkspace.shared.open(SponsorNudgeController.repositoryURL)
     }
 }
